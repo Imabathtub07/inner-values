@@ -200,7 +200,7 @@ input[type=range]:focus-visible{outline:3px solid var(--giving); outline-offset:
 .matrix-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:12px -18px -20px; padding:0 18px 20px}
 table.matrix{border-collapse:separate; border-spacing:4px; font-size:.82rem; min-width:560px}
 .matrix th{font-weight:800; text-align:center; padding:4px; vertical-align:bottom; line-height:1.15}
-.matrix th.rowh{text-align:left; white-space:nowrap; padding-right:8px}
+.matrix th.rowh{text-align:left; white-space:nowrap; padding-right:8px; position:sticky; left:0; background:var(--paper); z-index:1}
 .matrix td{text-align:center; border-radius:8px; padding:8px 4px; font-weight:900; min-width:56px}
 .matrix td.none{background:#f3ecdf; color:#b3a99a}
 .legend{display:flex; flex-wrap:wrap; gap:10px; font-size:.78rem; color:var(--muted); margin-top:10px}
@@ -575,7 +575,7 @@ removeBtn.addEventListener("click", async () => {
 function showTab(which){
   ["signup","board"].forEach(t => { $("#tab-"+t).setAttribute("aria-selected", t===which ? "true":"false"); $("#"+t).hidden = t !== which; });
   if (which === "board") loadBoard();
-  const nav = $(".tabs"); if (nav.getBoundingClientRect().top <= 1) nav.scrollIntoView({behavior: reduced ? "auto":"smooth"});
+  const nav = $(".tabs"); scrollTo({top: nav.offsetTop, behavior: reduced ? "auto" : "smooth"});
 }
 $("#tab-signup").onclick = () => showTab("signup");
 $("#tab-board").onclick = () => showTab("board");
