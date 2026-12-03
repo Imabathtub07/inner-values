@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inner Values · Rehearsal Sign-Up</title>
+<meta name="description" content="You're invited! Sign up for Inner Values rehearsals: A Winter Fest Story, performed Sunday, December 20.">
+<meta property="og:title" content="Inner Values · Rehearsal Sign-Up">
+<meta property="og:description" content="A Winter Fest Story. Tell us which rehearsals you can make, and how likely you are to be there.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#141b3f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Ccircle r='50' fill='%23141b3f'/%3E%3Cg stroke='%23ffc93c' stroke-width='7' stroke-linecap='round' fill='none'%3E%3Cpath id='a' d='M0 0V-38M0-16l-10-10M0-16l10-10'/%3E%3Cuse href='%23a' transform='rotate(60)'/%3E%3Cuse href='%23a' transform='rotate(120)'/%3E%3Cuse href='%23a' transform='rotate(180)'/%3E%3Cuse href='%23a' transform='rotate(240)'/%3E%3Cuse href='%23a' transform='rotate(300)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#141b3f; --night2:#24306a; --ink:#2b2547; --muted:#6c6787;
+  --paper:#fff8ec; --paper2:#f6ecd9; --line:#e6d9bf;
+  --joy:#ffc93c; --peace:#7fc8f8; --love:#ff6f91; --hope:#4fd1a0; --giving:#b388ff;
+  --radius:20px;
+  --display:"Fraunces", Georgia, serif;
+  --body:"Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0; font-family:var(--body); color:var(--paper); min-height:100vh;
+  background:
+    radial-gradient(1200px 500px at 80% -10%, rgba(179,136,255,.28), transparent 60%),
+    radial-gradient(900px 500px at 0% 20%, rgba(79,209,160,.16), transparent 60%),
+    linear-gradient(180deg, var(--night) 0%, var(--night2) 55%, #2f2a63 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+/* ---------- snow ---------- */
+#snow{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden}
+.flake{position:absolute; top:-60px; color:#fff; opacity:.7; animation:fall linear infinite}
+.flake svg{display:block; width:100%; height:100%; animation:spin linear infinite}
+@keyframes fall{ to{ transform:translate3d(var(--drift,30px), 110vh, 0) } }
+@keyframes spin{ to{ transform:rotate(360deg) } }
+@media (prefers-reduced-motion: reduce){ #snow{display:none} }
+
+.wrap{position:relative; z-index:1; max-width:680px; margin:0 auto; padding:16px 16px 80px}
+
+/* ---------- hero ticket ---------- */
+.ticket{
+  position:relative; margin-top:12px; background:var(--paper); color:var(--ink);
+  border-radius:24px; padding:26px 22px 22px; text-align:center;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+  background-image:
+    radial-gradient(circle at 0 62%, var(--night) 14px, transparent 15px),
+    radial-gradient(circle at 100% 62%, var(--night) 14px, transparent 15px);
+}
+.ticket::after{ content:""; position:absolute; left:26px; right:26px; top:62%; border-top:2px dashed var(--line) }
+.admit{display:inline-block; font-weight:800; letter-spacing:.18em; font-size:.72rem; text-transform:uppercase;
+  color:#8a5a00; background:#ffe9a8; padding:6px 12px; border-radius:999px}
+h1{font-family:var(--display); font-weight:900; font-size:clamp(2.6rem, 11vw, 4.2rem); line-height:.95; margin:14px 0 4px; letter-spacing:-.01em}
+h1 .i{color:var(--love)} h1 .v{color:#3aa982}
+.sub{font-family:var(--display); font-style:italic; font-size:1.2rem; margin:0; color:var(--muted)}
+.byline{margin:10px 0 0; font-size:.95rem; color:var(--muted)}
+.byline b{color:var(--ink)}
+.showline{display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap; margin-top:34px; position:relative; z-index:1}
+.chip{display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:8px 14px; font-weight:800; font-size:.9rem}
+.chip.dark{background:var(--ink); color:var(--paper)}
+.chip.soft{background:var(--paper2); color:var(--ink)}
+.count{font-variant-numeric:tabular-nums}
+
+/* ---------- values ---------- */
+.values{margin:26px 0 6px; text-align:center}
+.values h2{font-family:var(--display); font-weight:700; font-size:1.15rem; margin:0 0 4px}
+.values p.hint{margin:0 0 14px; opacity:.75; font-size:.9rem}
+.orbs{display:flex; justify-content:center; gap:clamp(6px, 3vw, 18px); flex-wrap:nowrap}
+.orb{all:unset; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:6px; -webkit-tap-highlight-color:transparent}
+.orb svg{width:clamp(48px, 14vw, 68px); height:auto; filter:drop-shadow(0 6px 14px rgba(0,0,0,.35)); transition:transform .25s}
+.orb span{font-weight:800; font-size:.8rem; letter-spacing:.04em}
+.orb:nth-child(1) svg{animation:bob 3.2s ease-in-out infinite}
+.orb:nth-child(2) svg{animation:bob 3.6s ease-in-out .3s infinite}
+.orb:nth-child(3) svg{animation:bob 3.0s ease-in-out .6s infinite}
+.orb:nth-child(4) svg{animation:bob 3.4s ease-in-out .9s infinite}
+.orb:nth-child(5) svg{animation:bob 3.8s ease-in-out 1.2s infinite}
+.orb[aria-pressed="true"] svg{transform:scale(1.15)}
+.orb:focus-visible svg{outline:3px solid #fff; outline-offset:3px; border-radius:50%}
+@keyframes bob{ 50%{ translate:0 -7px } }
+@media (prefers-reduced-motion: reduce){ .orb svg{animation:none!important} }
+.bubble{position:relative; margin:16px auto 0; max-width:440px; background:var(--paper); color:var(--ink);
+  border-radius:18px; padding:14px 16px; text-align:left; min-height:64px; box-shadow:0 10px 30px rgba(0,0,0,.25);
+  border-left:8px solid var(--c, var(--joy)); transition:border-color .3s}
+.bubble b{font-family:var(--display); font-size:1.05rem}
+.bubble .trait{display:block; font-size:.82rem; color:var(--muted); margin-top:2px}
+.bubble .say{display:block; margin-top:6px; font-weight:600}
+
+/* ---------- tabs ---------- */
+.tabs{position:sticky; top:0; z-index:5; margin:24px -16px 0; padding:10px 16px;
+  background:rgba(20,27,63,.82); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px)}
+.tabs .inner{display:flex; gap:6px; background:rgba(255,255,255,.08); border-radius:999px; padding:5px}
+.tab{all:unset; flex:1; text-align:center; padding:11px 6px; border-radius:999px; font-weight:800; cursor:pointer; font-size:.92rem; white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--paper); color:var(--ink)}
+.tab:focus-visible{outline:3px solid var(--joy)}
+.tab .n{display:inline-block; min-width:22px; padding:1px 7px; margin-left:4px; border-radius:999px; background:var(--love); color:#fff; font-size:.75rem}
+
+/* ---------- cards ---------- */
+.panel[hidden]{display:none}
+.card{background:var(--paper); color:var(--ink); border-radius:var(--radius); padding:20px 18px; margin-top:18px;
+  box-shadow:0 14px 36px rgba(0,0,0,.28); position:relative; overflow:hidden}
+.card h3{font-family:var(--display); font-weight:700; font-size:1.35rem; margin:0}
+.kicker{font-weight:800; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--c, var(--muted))}
+.stepnum{display:inline-grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--ink); color:var(--paper); font-weight:800; font-size:.8rem; margin-right:8px}
+.label{display:block; font-weight:800; margin:16px 0 8px}
+.small{font-size:.86rem; color:var(--muted)}
+input[type=text], textarea{
+  width:100%; font:inherit; font-size:16px; color:var(--ink); background:#fff; border:2px solid var(--line);
+  border-radius:14px; padding:13px 14px; outline:none; transition:border-color .2s}
+input[type=text]:focus, textarea:focus{border-color:var(--giving)}
+textarea{min-height:90px; resize:vertical}
+
+.pills{display:flex; flex-wrap:wrap; gap:8px}
+.pill{all:unset; cursor:pointer; padding:9px 14px; border-radius:999px; background:var(--paper2); border:2px solid transparent;
+  font-weight:700; font-size:.92rem; -webkit-tap-highlight-color:transparent; transition:transform .15s, background .2s}
+.pill:active{transform:scale(.96)}
+.pill[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+.pill:focus-visible{border-color:var(--giving)}
+.pill .dot{display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; vertical-align:1px}
+
+/* event cards */
+.event{border-top:10px solid var(--c)}
+.event .meta{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 4px}
+.event .meta span{background:var(--paper2); border-radius:999px; padding:5px 11px; font-size:.82rem; font-weight:700}
+.event p.blurb{margin:8px 0 2px; color:#4a4466}
+.event .art{position:absolute; right:-18px; top:-18px; width:110px; opacity:.16; color:var(--c); pointer-events:none}
+
+.slot{margin-top:14px; background:#fff; border:2px solid var(--line); border-radius:16px; padding:14px; transition:border-color .2s, box-shadow .2s}
+.slot.answered{border-color:var(--c)}
+.slot-head{display:flex; align-items:center; gap:10px}
+.slot-when{flex:1; min-width:0}
+.slot-date{font-weight:800; font-size:1.05rem}
+.slot-time{font-size:.85rem; color:var(--muted)}
+.pctbox{display:flex; align-items:baseline; gap:1px; background:var(--paper2); border-radius:12px; padding:6px 10px; font-weight:800}
+.pctbox input{all:unset; width:2.6ch; text-align:right; font-size:1.35rem; font-weight:900; font-family:var(--display); color:var(--ink)}
+.pctbox input::placeholder{color:#b9b1cc}
+.pctbox span{font-size:1rem}
+.range{position:relative; margin:16px 2px 6px}
+input[type=range]{-webkit-appearance:none; appearance:none; width:100%; height:34px; background:transparent; margin:0; cursor:pointer; touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:12px; border-radius:999px;
+  background:linear-gradient(90deg, var(--c) 0 var(--p,0%), #ece3d0 var(--p,0%) 100%)}
+input[type=range]::-moz-range-track{height:12px; border-radius:999px; background:#ece3d0}
+input[type=range]::-moz-range-progress{height:12px; border-radius:999px; background:var(--c)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:32px; height:32px; margin-top:-10px; border-radius:50%;
+  background:#fff; border:4px solid var(--c); box-shadow:0 3px 10px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:24px; height:24px; border-radius:50%; background:#fff; border:4px solid var(--c); box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.slot:not(.answered) input[type=range]{opacity:.5}
+input[type=range]:focus-visible{outline:3px solid var(--giving); outline-offset:4px; border-radius:999px}
+.presets{display:flex; gap:6px; margin-top:6px}
+.presets button{all:unset; cursor:pointer; flex:1; text-align:center; padding:8px 0; border-radius:10px; background:var(--paper2); font-weight:800; font-size:.85rem}
+.presets button:active{transform:scale(.95)}
+.presets button.on{background:var(--c); color:var(--ink)}
+.presets button:focus-visible{outline:3px solid var(--giving)}
+.mood{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; font-weight:700; font-size:.9rem; min-height:24px}
+.mood .clear{all:unset; cursor:pointer; color:var(--muted); font-size:.8rem; text-decoration:underline}
+.mood .clear[hidden]{display:none}
+
+.submitbar{margin-top:20px}
+.btn{all:unset; box-sizing:border-box; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; width:100%;
+  padding:17px 20px; border-radius:16px; font-weight:900; font-size:1.1rem; text-align:center;
+  background:linear-gradient(135deg, var(--giving), var(--love)); color:#fff; box-shadow:0 12px 30px rgba(179,136,255,.45);
+  transition:transform .15s, filter .2s}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:3px solid var(--joy); outline-offset:3px}
+.btn[disabled]{filter:grayscale(.6) brightness(.9); cursor:wait}
+.btn.ghost{background:transparent; color:var(--paper); box-shadow:none; border:2px solid rgba(255,255,255,.3); font-size:.95rem; padding:12px}
+.status{margin-top:12px; text-align:center; font-weight:700; min-height:1.4em}
+.status.err{color:#ffb3c4}
+
+.saved{text-align:center}
+.saved .big{font-family:var(--display); font-weight:900; font-size:1.8rem; margin:6px 0}
+
+/* ---------- board ---------- */
+.board-switch{display:flex; gap:8px; margin-top:18px}
+.board-switch .pill{background:rgba(255,255,255,.1); color:var(--paper)}
+.board-switch .pill[aria-pressed="true"]{background:var(--paper); color:var(--ink)}
+.empty{text-align:center; padding:28px 18px}
+.slotcard h4{margin:0; font-size:1.05rem}
+.slotcard .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.expect{text-align:right}
+.expect b{font-family:var(--display); font-size:1.7rem; line-height:1}
+.expect small{display:block; color:var(--muted); font-size:.74rem; font-weight:700}
+.gauge{height:10px; border-radius:999px; background:#ece3d0; margin:12px 0 10px; overflow:hidden}
+.gauge i{display:block; height:100%; background:var(--c); border-radius:999px; transition:width .6s}
+.people{list-style:none; margin:0; padding:0; display:grid; gap:6px}
+.people li{display:grid; grid-template-columns:1fr auto; gap:2px 10px; align-items:center; padding:8px 10px; background:#fff; border-radius:12px; border:1px solid var(--line)}
+.people .who{font-weight:800; overflow-wrap:anywhere}
+.people .role{font-size:.78rem; color:var(--muted); font-weight:700}
+.people .p{font-weight:900; font-family:var(--display)}
+.people .bar{grid-column:1 / -1; height:5px; border-radius:999px; background:#f1e9d8; overflow:hidden}
+.people .bar i{display:block; height:100%; background:var(--c)}
+.pref{font-size:.82rem; color:var(--muted); margin-top:8px}
+
+.matrix-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:12px -18px -20px; padding:0 18px 20px}
+table.matrix{border-collapse:separate; border-spacing:4px; font-size:.82rem; min-width:560px}
+.matrix th{font-weight:800; text-align:center; padding:4px; vertical-align:bottom; line-height:1.15}
+.matrix th.rowh{text-align:left; white-space:nowrap; padding-right:8px}
+.matrix td{text-align:center; border-radius:8px; padding:8px 4px; font-weight:900; min-width:56px}
+.matrix td.none{background:#f3ecdf; color:#b3a99a}
+.legend{display:flex; flex-wrap:wrap; gap:10px; font-size:.78rem; color:var(--muted); margin-top:10px}
+.legend i{display:inline-block; width:12px; height:12px; border-radius:4px; vertical-align:-2px; margin-right:4px}
+
+.notes{list-style:none; padding:0; margin:10px 0 0; display:grid; gap:8px}
+.notes li{background:#fff; border-radius:12px; border:1px solid var(--line); padding:10px 12px}
+.notes b{display:block; font-size:.85rem}
+
+footer{text-align:center; opacity:.7; font-size:.82rem; margin-top:34px; line-height:1.5}
+
+.burst{position:fixed; pointer-events:none; z-index:50; width:18px; height:18px; color:var(--c, #fff)}
+.toast{position:fixed; left:50%; bottom:22px; translate:-50% 0; z-index:60; background:var(--paper); color:var(--ink); font-weight:800;
+  padding:12px 18px; border-radius:999px; box-shadow:0 10px 30px rgba(0,0,0,.35); opacity:0; transition:opacity .3s, translate .3s; pointer-events:none; max-width:90vw; text-align:center}
+.toast.show{opacity:1; translate:-50% -6px}
+
+.sr{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="flake" viewBox="-50 -50 100 100">
+      <g stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none">
+        <g id="arm"><path d="M0 0V-44M0-17l-12-12M0-17l12-12M0-31l-8-8M0-31l8-8"/></g>
+        <use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/>
+        <use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<div id="snow" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="ticket">
+    <span class="admit">✦ You're invited ✦</span>
+    <h1><span class="i">Inner</span> <span class="v">Values</span></h1>
+    <p class="sub">A Winter Fest Story</p>
+    <p class="byline">written &amp; directed by <b>Joseph Via</b></p>
+    <div class="showline">
+      <span class="chip dark">🎭 Sunday, Dec 20</span>
+      <span class="chip soft count" id="countdown">Opening soon</span>
+    </div>
+  </header>
+
+  <section class="values" aria-labelledby="valuesTitle">
+    <h2 id="valuesTitle">Meet the Values</h2>
+    <p class="hint">Tap one, they've got something to say</p>
+    <div class="orbs" id="orbs"></div>
+    <div class="bubble" id="bubble" aria-live="polite"></div>
+  </section>
+
+  <nav class="tabs" aria-label="Sections">
+    <div class="inner" role="tablist">
+      <button class="tab" role="tab" id="tab-signup" aria-controls="signup" aria-selected="true">✍️ Sign up</button>
+      <button class="tab" role="tab" id="tab-board" aria-controls="board" aria-selected="false">❄️ Who's coming <span class="n" id="countBadge">0</span></button>
+    </div>
+  </nav>
+
+  <!-- ================= SIGN UP ================= -->
+  <main>
+  <section class="panel" id="signup" role="tabpanel" aria-labelledby="tab-signup">
+    <div class="card" id="whoCard">
+      <h3><span class="stepnum">1</span>Who are you?</h3>
+      <label class="label" for="name">Your name</label>
+      <input type="text" id="name" maxlength="60" autocomplete="name" placeholder="e.g. Alex Rivera">
+      <span class="label" id="roleLbl">Your part in the show <span class="small">(optional)</span></span>
+      <div class="pills" id="roles" role="group" aria-labelledby="roleLbl"></div>
+    </div>
+
+    <h2 class="sr">Rehearsals</h2>
+    <p style="margin:26px 4px 0; font-weight:700; opacity:.9">
+      <span class="stepnum" style="background:var(--paper);color:var(--ink)">2</span>
+      For each time, slide to how likely you are to make it. <span style="opacity:.75">Any number from 0 to 100% is welcome. Honest guesses help us plan.</span>
+    </p>
+    <div id="events"></div>
+
+    <div class="card">
+      <h3><span class="stepnum">3</span>Anything else?</h3>
+      <label class="label" for="note">Note for the director <span class="small">(optional)</span></label>
+      <textarea id="note" maxlength="500" placeholder="Conflicts, questions, a scene you're excited about…"></textarea>
+    </div>
+
+    <div class="submitbar">
+      <button class="btn" id="submit">🎁 <span id="submitText">Send my RSVP</span></button>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <button class="btn ghost" id="remove" hidden style="margin-top:10px">Remove my sign-up</button>
+    </div>
+  </section>
+
+  <!-- ================= BOARD ================= -->
+  <section class="panel" id="board" role="tabpanel" aria-labelledby="tab-board" hidden>
+    <div class="board-switch" role="group" aria-label="Board view">
+      <button class="pill" data-view="slots" aria-pressed="true">By rehearsal</button>
+      <button class="pill" data-view="roles" aria-pressed="false">By role</button>
+      <button class="pill" data-view="notes" aria-pressed="false">Notes</button>
+    </div>
+    <div id="boardBody"></div>
+  </section>
+  </main>
+
+  <footer>
+    Your name, part, answers and note are visible to anyone with this link.<br>
+    You can come back and change your answers anytime on this device.<br>
+    <span style="opacity:.8">Inner Values © 2026 Joseph Via</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+"use strict";
+const API = "https://kmplpkxdbugtzbcscxdp.supabase.co/rest/v1/rpc/";
+const KEY = "sb_publishable_B5D4XW31LIPGNHvPPSvt4w_nmX5F-0y";
+
+const VALUES = [
+  {id:"joy",    name:"Joy",    color:"#ffc93c", trait:"Exuberant and determined",
+   say:"Rehearsals?! OMG, this is going to be SO much fun! Remember the dancing? The cocoa?! Sign up sign up sign up!"},
+  {id:"peace",  name:"Peace",  color:"#7fc8f8", trait:"Leader of the group. The wise one, usually.",
+   say:"No pressure, friends. Just tell us honestly how likely you are. 30% is a perfectly peaceful answer."},
+  {id:"love",   name:"Love",   color:"#ff6f91", trait:"Grand architect of love",
+   say:"And really, when you think about it, showing up for each other is what it's all about."},
+  {id:"hope",   name:"Hope",   color:"#4fd1a0", trait:"Always wistfully looking ahead",
+   say:"I HOPE you can make it. That is literally my whole job. Adding it to the scroll right now…"},
+  {id:"giving", name:"Giving", color:"#b388ff", trait:"Excited and sometimes rash",
+   say:"Give the gift of your time! It's a doozy! …but only the time you actually have, okay?"}
+];
+const ROLES = ["Persephone","Mom","Dad","Joy","Peace","Love","Hope","Giving","Klo","Officer Stan","Rita","Chorus","Crew / Helper","Other"];
+const CORE = ["Persephone","Mom","Dad","Joy","Peace","Love","Hope","Giving","Klo","Officer Stan","Rita"];
+const ROLE_COLOR = {Joy:"#ffc93c",Peace:"#7fc8f8",Love:"#ff6f91",Hope:"#4fd1a0",Giving:"#b388ff"};
+
+const EVENTS = [
+  {id:"read", value:"hope", kicker:"Act I · Hope's Scroll", title:"Online Read-Through",
+   meta:["💻 Online","🔗 Link to come"], blurb:"We'll read the whole script out loud together and meet the Values. Pick one date or both.",
+   slots:[{key:"read_dec8", date:"Tuesday, Dec 8", short:"Tue 12/8", time:"Time TBD"},{key:"read_dec9", date:"Wednesday, Dec 9", short:"Wed 12/9", time:"Time TBD"}],
+   readTime:true},
+  {id:"sketch", value:"love", kicker:"Love's Grand Design", title:"Sketching It Out",
+   meta:["🏛️ In person","⛪ After Platform"], blurb:"Our first time on our feet: figuring out who goes where, scene by scene.",
+   slots:[{key:"sketch_dec13", date:"Sunday, Dec 13", short:"Sun 12/13", time:"Right after Platform"}]},
+  {id:"fri", value:"peace", kicker:"Keeping the Peace", title:"Friday Evening Rehearsal",
+   meta:["🏛️ In person","🌙 Evening"], blurb:"An evening rehearsal two nights before the show.",
+   slots:[{key:"reh_dec18_7pm", date:"Friday, Dec 18", short:"Fri 12/18", time:"7:00 pm"}]},
+  {id:"sat", value:"joy", kicker:"A Joyous Party", title:"Saturday Rehearsals",
+   meta:["🏛️ In person","☀️ Day before the show"], blurb:"Two sessions the day before we open. Tell us about each one.",
+   slots:[{key:"reh_dec19_10am", date:"Saturday, Dec 19", short:"Sat 12/19", time:"10:00 am"},{key:"reh_dec19_12pm", date:"Saturday, Dec 19", short:"Sat 12/19", time:"12:00 pm"}]}
+];
+const SLOT_LIST = EVENTS.flatMap(e => e.slots.map(s => ({...s, event:e})));
+const READ_TIMES = ["Morning","Afternoon","Evening"];
+const colorOf = v => VALUES.find(x => x.id === v).color;
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+function el(tag, attrs, ...kids){
+  const n = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs || {})){
+    if (v == null || v === false) continue;
+    if (k === "class") n.className = v;
+    else if (k === "text") n.textContent = v;
+    else if (k === "style") n.setAttribute("style", v);
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()){ if (k == null) continue; n.append(k.nodeType ? k : document.createTextNode(String(k))); }
+  return n;
+}
+function svgFlake(){ const s = document.createElementNS("http://www.w3.org/2000/svg","svg"); s.setAttribute("viewBox","-50 -50 100 100");
+  const u = document.createElementNS("http://www.w3.org/2000/svg","use"); u.setAttribute("href","#flake"); s.append(u); return s; }
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let toastT; function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove("show"), 2600); }
+function uuid(){ if (crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16)); b[6]=(b[6]&15)|64; b[8]=(b[8]&63)|128;
+  const h=[...b].map(x=>x.toString(16).padStart(2,"0")).join(""); return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`; }
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+async function rpc(fn, body){
+  const r = await fetch(API + fn, {method:"POST", headers:{apikey:KEY, "Content-Type":"application/json"}, body:JSON.stringify(body || {})});
+  const txt = await r.text();
+  let data = null; try { data = txt ? JSON.parse(txt) : null; } catch {}
+  if (!r.ok) throw new Error((data && data.message) || ("Error " + r.status));
+  return data;
+}
+
+/* ---------- snow ---------- */
+if (!reduced){
+  const snow = $("#snow"); const N = innerWidth < 600 ? 16 : 28;
+  for (let i=0;i<N;i++){
+    const size = 10 + Math.random()*22, dur = 12 + Math.random()*16;
+    const f = el("div",{class:"flake", style:`left:${Math.random()*100}%; width:${size}px; height:${size}px; animation-duration:${dur}s; animation-delay:${-Math.random()*dur}s; --drift:${(Math.random()*120-60).toFixed(0)}px; opacity:${(.35+Math.random()*.5).toFixed(2)}`});
+    const s = svgFlake(); s.style.animationDuration = (6+Math.random()*10)+"s"; f.append(s); snow.append(f);
+  }
+}
+
+/* ---------- countdown ---------- */
+(function(){
+  const show = new Date(2026, 11, 20); const now = new Date(); now.setHours(0,0,0,0);
+  const d = Math.round((show - now) / 864e5);
+  $("#countdown").textContent = d > 1 ? `✨ ${d} days to go` : d === 1 ? "✨ Tomorrow!" : d === 0 ? "✨ Tonight's the night!" : "💛 Thank you, cast!";
+})();
+
+/* ---------- values orbs ---------- */
+function orbSVG(c){
+  return `<svg viewBox="0 0 80 80" aria-hidden="true"><defs><radialGradient id="g${c.slice(1)}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".85"/></radialGradient></defs>
+  <circle cx="40" cy="40" r="34" fill="url(#g${c.slice(1)})"/><circle cx="40" cy="40" r="37" fill="none" stroke="${c}" stroke-opacity=".35" stroke-width="3"/>
+  <circle cx="31" cy="38" r="4" fill="#2b2547"/><circle cx="49" cy="38" r="4" fill="#2b2547"/><circle cx="32.3" cy="36.6" r="1.3" fill="#fff"/><circle cx="50.3" cy="36.6" r="1.3" fill="#fff"/>
+  <path d="M32 48q8 7 16 0" stroke="#2b2547" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <circle cx="24" cy="47" r="4" fill="#ff6f91" opacity=".35"/><circle cx="56" cy="47" r="4" fill="#ff6f91" opacity=".35"/></svg>`;
+}
+const orbs = $("#orbs"), bubble = $("#bubble");
+function speak(v){
+  orbs.querySelectorAll(".orb").forEach(o => o.setAttribute("aria-pressed", o.dataset.v === v.id ? "true" : "false"));
+  bubble.style.setProperty("--c", v.color);
+  bubble.replaceChildren(el("b",{text:v.name}), el("span",{class:"trait", text:v.trait}), el("span",{class:"say", text:"“" + v.say + "”"}));
+}
+VALUES.forEach(v => {
+  const b = el("button",{class:"orb", "data-v":v.id, "aria-pressed":"false", "aria-label":`${v.name}: hear from them`, onclick:(e)=>{ speak(v); burst(e.currentTarget, v.color, 8); }});
+  b.innerHTML = orbSVG(v.color); b.append(el("span",{text:v.name})); orbs.append(b);
+});
+speak(VALUES[0]);
+
+/* ---------- snowflake burst ---------- */
+function burst(anchor, color, n=12){
+  if (reduced) return;
+  const r = anchor.getBoundingClientRect(); const cx = r.left + r.width/2, cy = r.top + r.height/2;
+  for (let i=0;i<n;i++){
+    const f = el("div",{class:"burst", style:`left:${cx-9}px; top:${cy-9}px; --c:${color}`}); f.append(svgFlake()); document.body.append(f);
+    const a = Math.random()*Math.PI*2, dist = 50 + Math.random()*70;
+    f.animate([{transform:"translate(0,0) scale(.4) rotate(0)", opacity:1},
+               {transform:`translate(${Math.cos(a)*dist}px, ${Math.sin(a)*dist - 30}px) scale(1) rotate(${Math.random()*360}deg)`, opacity:0}],
+              {duration:900+Math.random()*400, easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish = () => f.remove();
+  }
+}
+
+/* ---------- state ---------- */
+const mine = store.get("iv_mine") || {};
+let token = store.get("iv_token"); if (!token){ token = uuid(); store.set("iv_token", token); }
+const state = { name: mine.name || "", role: mine.role || "", note: mine.note || "", readTimes: new Set(mine.readTimes || []), slots: {...(mine.slots || {})} };
+let rows = [];
+
+/* ---------- roles ---------- */
+const rolesBox = $("#roles");
+ROLES.forEach(r => {
+  const dot = ROLE_COLOR[r] ? el("span",{class:"dot", style:`background:${ROLE_COLOR[r]}`}) : null;
+  const p = el("button",{class:"pill", type:"button", "aria-pressed": state.role === r ? "true":"false", onclick:()=>{
+    state.role = state.role === r ? "" : r;
+    rolesBox.querySelectorAll(".pill").forEach(x => x.setAttribute("aria-pressed", x.dataset.r === state.role ? "true":"false"));
+    const v = VALUES.find(v => v.name === r); if (v && state.role){ speak(v); burst(p, v.color, 8); }
+  }}, dot, r);
+  p.dataset.r = r; rolesBox.append(p);
+});
+$("#name").value = state.name; $("#note").value = state.note;
+
+/* ---------- mood text ---------- */
+function mood(v){
+  if (v == null) return "Slide or tap to answer";
+  if (v === 0) return "Can't make this one, and that's okay 💙";
+  if (v < 25) return "A snowball's chance ❄️";
+  if (v < 50) return "Maybe… fingers crossed 🤞";
+  if (v < 75) return "Good chance! 🙂";
+  if (v < 100) return "Very likely ✨";
+  return "Count me in! 🎉";
+}
+
+/* ---------- event cards ---------- */
+const eventsBox = $("#events");
+EVENTS.forEach((ev, i) => {
+  const c = colorOf(ev.value);
+  const art = el("div",{class:"art"}); art.append(svgFlake());
+  const card = el("article",{class:"card event", style:`--c:${c}`, "aria-labelledby":"ev-"+ev.id},
+    art,
+    el("div",{class:"kicker", text:`Rehearsal ${i+1} of 4 · ${ev.kicker}`}),
+    el("h3",{id:"ev-"+ev.id, text:ev.title}),
+    el("div",{class:"meta"}, ev.meta.map(m => el("span",{text:m}))),
+    el("p",{class:"blurb", text:ev.blurb})
+  );
+  ev.slots.forEach(s => card.append(slotWidget(s, c, ev)));
+  if (ev.readTime){
+    const lbl = el("span",{class:"label", id:"rtLbl", text:"What time of day works best for you?"});
+    const box = el("div",{class:"pills", role:"group", "aria-labelledby":"rtLbl"});
+    READ_TIMES.forEach(t => {
+      const p = el("button",{class:"pill", type:"button", "aria-pressed": state.readTimes.has(t)?"true":"false", onclick:()=>{
+        state.readTimes.has(t) ? state.readTimes.delete(t) : state.readTimes.add(t);
+        p.setAttribute("aria-pressed", state.readTimes.has(t)?"true":"false");
+      }}, t);
+      box.append(p);
+    });
+    card.append(lbl, box, el("div",{class:"small", style:"margin-top:6px", text:"Pick any that work. We'll set the time once we know."}));
+  }
+  eventsBox.append(card);
+});
+
+function slotWidget(s, c, ev){
+  const id = "r-" + s.key;
+  const range = el("input",{type:"range", min:"0", max:"100", step:"1", id, "aria-label":`How likely you can make ${ev.title}, ${s.date}, ${s.time}`});
+  const num = el("input",{type:"text", inputmode:"numeric", maxlength:"3", placeholder:"–", "aria-label":`Percent for ${s.date} ${s.time}`});
+  const moodTxt = el("span",{});
+  const clear = el("button",{class:"clear", type:"button", text:"clear"});
+  const presets = el("div",{class:"presets"});
+  const wrap = el("div",{class:"slot", style:`--c:${c}`},
+    el("div",{class:"slot-head"},
+      el("div",{class:"slot-when"}, el("div",{class:"slot-date", text:s.date}), el("div",{class:"slot-time", text:s.time})),
+      el("label",{class:"pctbox"}, num, el("span",{text:"%"}))),
+    el("div",{class:"range"}, range),
+    presets,
+    el("div",{class:"mood"}, moodTxt, clear)
+  );
+  let last = state.slots[s.key];
+  function render(fromNum){
+    const v = state.slots[s.key];
+    const has = v != null;
+    wrap.classList.toggle("answered", has);
+    range.value = has ? v : 0;
+    range.style.setProperty("--p", (has ? v : 0) + "%");
+    if (!fromNum) num.value = has ? v : "";
+    moodTxt.textContent = mood(has ? v : null);
+    clear.hidden = !has;
+    presets.querySelectorAll("button").forEach(b => b.classList.toggle("on", has && +b.dataset.v === v));
+  }
+  function set(v, fromNum){
+    v = v == null ? null : Math.max(0, Math.min(100, Math.round(v)));
+    state.slots[s.key] = v; if (v == null) delete state.slots[s.key];
+    render(fromNum);
+    if (v === 100 && last !== 100) burst(range, c, 14);
+    last = v;
+  }
+  [0,25,50,75,100].forEach(p => { const b = el("button",{type:"button", text:p+"%", "aria-label":`${p} percent`, onclick:()=>set(p)}); b.dataset.v = p; presets.append(b); });
+  range.addEventListener("input", () => set(+range.value));
+  range.addEventListener("pointerdown", () => { if (state.slots[s.key] == null) set(+range.value); });
+  num.addEventListener("input", () => { const d = num.value.replace(/\D/g,""); num.value = d; if (d === "") { set(null, true); } else set(Math.min(100,+d), true); });
+  num.addEventListener("blur", () => render());
+  clear.addEventListener("click", () => set(null));
+  render();
+  return wrap;
+}
+
+/* ---------- submit ---------- */
+const btn = $("#submit"), status = $("#status"), removeBtn = $("#remove");
+function refreshSubmitLabel(){ const has = !!mine.id; $("#submitText").textContent = has ? "Update my RSVP" : "Send my RSVP"; removeBtn.hidden = !has; }
+refreshSubmitLabel();
+btn.addEventListener("click", async () => {
+  status.className = "status"; status.textContent = "";
+  state.name = $("#name").value.trim(); state.note = $("#note").value.trim();
+  if (!state.name){ status.className = "status err"; status.textContent = "Joy says: we need your name first!"; $("#name").focus(); $("#whoCard").scrollIntoView({block:"center"}); return; }
+  if (!Object.keys(state.slots).length){ status.className = "status err"; status.textContent = "Hope says: give at least one rehearsal a percentage (even 0%)."; return; }
+  btn.disabled = true; $("#submitText").textContent = "Sending…";
+  try{
+    const id = await rpc("submit_signup", {p_token:token, p_name:state.name, p_role:state.role || null, p_note:state.note || null,
+      p_read_time: state.readTimes.size ? READ_TIMES.filter(t => state.readTimes.has(t)).join(", ") : null, p_slots: state.slots});
+    Object.assign(mine, {id, name:state.name, role:state.role, note:state.note, readTimes:[...state.readTimes], slots:{...state.slots}});
+    store.set("iv_mine", mine);
+    status.textContent = "🎉 Got it! Thank you. You can come back and change this anytime.";
+    burst(btn, "#ffc93c", 18); toast("Saved! See who else is coming ❄️");
+    await loadBoard();
+  } catch(e){
+    status.className = "status err"; status.textContent = "Hmm, that didn't send: " + e.message + ". Please try again.";
+  } finally { btn.disabled = false; refreshSubmitLabel(); }
+});
+removeBtn.addEventListener("click", async () => {
+  if (!confirm("Remove your sign-up from the list?")) return;
+  try{
+    await rpc("remove_signup", {p_token:token});
+    for (const k of Object.keys(mine)) delete mine[k];
+    store.set("iv_mine", {}); refreshSubmitLabel();
+    status.className = "status"; status.textContent = "Removed. Your answers are still on this page if you want to send them again.";
+    await loadBoard();
+  } catch(e){ status.className = "status err"; status.textContent = "Couldn't remove: " + e.message; }
+});
+
+/* ---------- tabs ---------- */
+function showTab(which){
+  ["signup","board"].forEach(t => { $("#tab-"+t).setAttribute("aria-selected", t===which ? "true":"false"); $("#"+t).hidden = t !== which; });
+  if (which === "board") loadBoard();
+  const nav = $(".tabs"); if (nav.getBoundingClientRect().top <= 1) nav.scrollIntoView({behavior: reduced ? "auto":"smooth"});
+}
+$("#tab-signup").onclick = () => showTab("signup");
+$("#tab-board").onclick = () => showTab("board");
+if (location.hash === "#board") showTab("board");
+
+/* ---------- board ---------- */
+let view = "slots";
+document.querySelectorAll(".board-switch .pill").forEach(p => p.onclick = () => {
+  view = p.dataset.view;
+  document.querySelectorAll(".board-switch .pill").forEach(x => x.setAttribute("aria-pressed", x === p ? "true":"false"));
+  renderBoard();
+});
+async function loadBoard(){
+  try { rows = (await rpc("get_signups")) || []; } catch(e){ rows = null; }
+  $("#countBadge").textContent = rows ? rows.length : "?";
+  renderBoard();
+}
+function pctColor(c, v){ return `color-mix(in srgb, ${c} ${Math.round(15 + v*0.85)}%, #fff8ec)`; }
+function renderBoard(){
+  const body = $("#boardBody");
+  if (rows === null){ body.replaceChildren(el("div",{class:"card empty"}, "Couldn't load the list right now. ", el("button",{class:"pill", onclick:loadBoard, text:"Try again"}))); return; }
+  if (!rows.length){ body.replaceChildren(el("div",{class:"card empty"}, el("div",{style:"font-size:2.2rem", text:"❄️"}), el("b",{text:"No one has signed up yet."}), el("p",{class:"small", text:"Be the first! Hope is waiting with the scroll."}))); return; }
+  if (view === "slots") body.replaceChildren(...SLOT_LIST.map(slotCard));
+  else if (view === "roles") body.replaceChildren(roleMatrix());
+  else body.replaceChildren(notesCard());
+}
+function slotCard(s){
+  const c = colorOf(s.event.value);
+  const ans = rows.filter(r => r.slots && r.slots[s.key] != null).map(r => ({...r, v:r.slots[s.key]})).sort((a,b) => b.v - a.v || a.name.localeCompare(b.name));
+  const expected = ans.reduce((t,r) => t + r.v, 0) / 100;
+  const likely = ans.filter(r => r.v >= 75).length;
+  const maxPeople = Math.max(rows.length, 1);
+  const g = el("i",{style:`width:${Math.min(100, expected/maxPeople*100)}%`});
+  const card = el("article",{class:"card slotcard", style:`--c:${c}; border-top:8px solid ${c}`},
+    el("div",{class:"top"},
+      el("div",{}, el("div",{class:"kicker", text:s.event.title}), el("h4",{text:`${s.date} · ${s.time}`})),
+      el("div",{class:"expect"}, el("b",{text: expected % 1 ? expected.toFixed(1) : String(expected)}), el("small",{text:"expected people"}))),
+    el("div",{class:"gauge"}, g),
+    el("div",{class:"small", style:"margin-bottom:8px", text:`${likely} very likely · ${ans.length} answered`})
+  );
+  if (!ans.length) card.append(el("p",{class:"small", text:"No answers yet for this one."}));
+  else card.append(el("ul",{class:"people"}, ans.map(r => el("li",{},
+    el("div",{}, el("div",{class:"who", text:r.name}), r.role ? el("div",{class:"role", text:r.role}) : null),
+    el("div",{class:"p", text:r.v + "%"}),
+    el("div",{class:"bar"}, el("i",{style:`width:${r.v}%`}))))));
+  if (s.event.readTime){
+    const prefs = {}; rows.forEach(r => (r.read_time || "").split(",").map(x=>x.trim()).filter(Boolean).forEach(t => prefs[t] = (prefs[t]||0)+1));
+    const txt = READ_TIMES.filter(t => prefs[t]).map(t => `${t} ${prefs[t]}`).join(" · ");
+    if (txt) card.append(el("div",{class:"pref", text:"Time-of-day votes: " + txt}));
+  }
+  return card;
+}
+function roleMatrix(){
+  const roles = [...CORE, ...new Set(rows.map(r => r.role).filter(r => r && !CORE.includes(r)))];
+  const head = el("tr",{}, el("th",{class:"rowh", text:"Part"}), SLOT_LIST.map(s => el("th",{}, s.short, el("br"), el("span",{class:"small", text:s.time.replace("Right after Platform","after Platform")}))));
+  const trs = roles.map(role => {
+    const who = rows.filter(r => r.role === role);
+    return el("tr",{}, el("th",{class:"rowh", text:role}), SLOT_LIST.map(s => {
+      const vals = who.map(r => r.slots && r.slots[s.key]).filter(v => v != null);
+      if (!vals.length) return el("td",{class:"none", title: who.length ? "No answer" : "Nobody signed up for this part yet", text:"?"});
+      const best = Math.max(...vals); const c = colorOf(s.event.value);
+      return el("td",{style:`background:${pctColor(c,best)}`, title:`${who.map(r=>r.name).join(", ")}: ${best}%`, text:best + "%"});
+    }));
+  });
+  return el("article",{class:"card"},
+    el("div",{class:"kicker", text:"Director's view"}), el("h3",{text:"Who's covered, when"}),
+    el("p",{class:"small", text:"Each box shows the most likely person signed up for that part. “?” means nobody in that part has answered yet."}),
+    el("div",{class:"matrix-wrap"}, el("table",{class:"matrix"}, el("thead",{}, head), el("tbody",{}, trs))));
+}
+function notesCard(){
+  const withNotes = rows.filter(r => r.note);
+  return el("article",{class:"card"}, el("div",{class:"kicker", text:"From the cast"}), el("h3",{text:"Notes"}),
+    withNotes.length ? el("ul",{class:"notes"}, withNotes.map(r => el("li",{}, el("b",{text: r.name + (r.role ? " · " + r.role : "")}), r.note)))
+                     : el("p",{class:"small", text:"No notes yet."}));
+}
+loadBoard();
+})();
+</script>
+</body>
+</html>
